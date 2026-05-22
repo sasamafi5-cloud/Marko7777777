@@ -1555,25 +1555,28 @@ export default function App() {
                           <div 
                             key={item.id} 
                             onClick={() => toggleItemBought(item.id)}
-                            className={`py-3 px-2 flex items-center justify-between transition cursor-pointer hover:bg-white/5 rounded-xl ${
+                            className={`py-2.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition cursor-pointer hover:bg-white/5 rounded-xl ${
                               item.bought ? "opacity-50" : ""
                             }`}
                           >
-                            <div className="flex items-center gap-3">
-                              {/* Glowing circular checkbox for beautiful touch action */}
+                            <div className="flex items-center gap-3 min-w-0 flex-1">
+                              {/* Glowing circular checkbox for beautiful touch action - SMANJI KRUŽIĆ */}
                               <div
-                                className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all flex-shrink-0 ${
+                                className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all flex-shrink-0 ${
                                   item.bought 
                                     ? "bg-cyan-400 border-cyan-400 text-slate-950 shadow-[0_0_8px_rgba(34,211,238,0.5)]" 
                                     : "border-slate-600 bg-slate-950 hover:border-cyan-400"
                                 }`}
                               >
-                                {item.bought && <Check className="w-3.5 h-3.5 text-slate-950 font-black" strokeWidth={3.5} />}
+                                {item.bought && <Check className="w-2.5 h-2.5 text-slate-950 font-black" strokeWidth={3.5} />}
                               </div>
 
-                              <span className="text-[20px] select-none">{emoji}</span>
-                              <div>
-                                <span className={`text-xs font-bold text-slate-200 block ${item.bought ? "line-through text-slate-500" : ""}`}>
+                              {/* Emoji - POVEĆAJ IKONE */}
+                              <span className="text-2xl select-none flex-shrink-0">{emoji}</span>
+                              
+                              {/* Name and context info - STAVI DA BUDE U REDU */}
+                              <div className="min-w-0 flex-1">
+                                <span className={`text-xs font-bold text-slate-200 block break-words whitespace-normal leading-tight ${item.bought ? "line-through text-slate-500" : ""}`}>
                                   {item.name}
                                 </span>
                                 <span className="text-[10px] text-slate-500 font-mono">
@@ -1582,7 +1585,7 @@ export default function App() {
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-1.5 sm:pt-0 border-t border-white/[0.03] sm:border-t-0 flex-shrink-0">
                               <span className={`text-xs font-bold font-mono text-white ${item.bought ? "line-through text-slate-500" : ""}`}>
                                 {Math.round(item.price * item.quantity)} RSD
                               </span>
@@ -2034,22 +2037,22 @@ export default function App() {
                       );
 
                       return (
-                        <div key={item.id} className="bg-[#0b0c16]/90 border border-white/[0.05] p-2 sm:p-3 rounded-2xl flex items-center justify-between hover:border-white/10 transition gap-2">
+                        <div key={item.id} className="bg-[#0b0c16]/90 border border-white/[0.05] p-3 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between hover:border-white/10 transition gap-3">
                           
                           {/* Left contents info with check status and item name/category */}
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
+                          <div className="flex items-center gap-3 min-w-0 flex-1">
                             <button 
                               onClick={() => toggleItemBought(item.id)}
-                              className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all flex-shrink-0 ${
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all flex-shrink-0 ${
                                 item.bought 
                                   ? "bg-cyan-400 border-cyan-400 text-slate-950 shadow-[0_0_8px_rgba(34,211,238,0.5)]" 
                                   : "border-slate-600 bg-slate-950 hover:border-cyan-400"
                               }`}
                             >
-                              {item.bought && <Check className="w-3.5 h-3.5 text-slate-950 font-black" strokeWidth={3.5} />}
+                              {item.bought && <Check className="w-2.5 h-2.5 text-slate-950 font-black" strokeWidth={3.5} />}
                             </button>
                             
-                            <span className="text-xl select-none flex-shrink-0">{emoji}</span>
+                            <span className="text-2xl select-none flex-shrink-0">{emoji}</span>
                             
                             <div className="min-w-0 flex-1">
                               <span 
@@ -2058,59 +2061,63 @@ export default function App() {
                               >
                                 {item.name}
                               </span>
-                              <div className="flex gap-1 items-center">
-                                <span className="text-[8px] font-bold font-mono text-cyan-400 bg-cyan-950/40 px-1 py-0.2 rounded uppercase flex-shrink-0">{item.store}</span>
+                              <div className="flex gap-1.5 items-center mt-1">
+                                <span className="text-[8px] font-bold font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.2 rounded uppercase flex-shrink-0">{item.store}</span>
                                 <span className="text-[8px] font-mono text-slate-500 truncate">{item.category || "Ostalo"}</span>
                               </div>
                             </div>
                           </div>
 
                           {/* Right adjustments controls & computed total price tag */}
-                          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-                            {/* Quantity buttons */}
-                            <div className="flex items-center gap-1 bg-slate-950 px-1 py-0.5 rounded-lg border border-slate-900 flex-shrink-0">
-                              <button onClick={() => adjustQuantity(item.id, -1)} className="text-slate-400 hover:text-white transition">
-                                <MinusCircle className="w-3.5 h-3.5" />
-                              </button>
-                              <span className="text-xs font-mono font-bold w-3 text-center text-white">{item.quantity}</span>
-                              <button onClick={() => adjustQuantity(item.id, 1)} className="text-slate-400 hover:text-white transition">
-                                <PlusCircle className="w-3.5 h-3.5" />
-                              </button>
+                          <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2.5 sm:pt-0 border-t border-white/[0.03] sm:border-t-0 flex-shrink-0">
+                            <div className="flex items-center gap-3">
+                              {/* Quantity buttons */}
+                              <div className="flex items-center gap-1 bg-slate-950 px-1.5 py-0.5 rounded-lg border border-slate-900 flex-shrink-0 font-mono">
+                                <button onClick={() => adjustQuantity(item.id, -1)} className="text-slate-400 hover:text-white transition cursor-pointer">
+                                  <MinusCircle className="w-3.5 h-3.5" />
+                                </button>
+                                <span className="text-xs font-mono font-bold w-3.5 text-center text-white">{item.quantity}</span>
+                                <button onClick={() => adjustQuantity(item.id, 1)} className="text-slate-400 hover:text-white transition cursor-pointer">
+                                  <PlusCircle className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+
+                              {/* True Price computed value */}
+                              <div className="text-left sm:text-right w-16 sm:w-20 flex-shrink-0">
+                                <span className="text-[11px] sm:text-xs font-bold font-mono text-white block truncate">{Math.round(item.price * item.quantity)} RSD</span>
+                                <span className="text-[8px] font-mono text-slate-500 block truncate">{Math.round(item.price)}/kom</span>
+                              </div>
                             </div>
 
-                            {/* True Price computed value */}
-                            <div className="text-right w-12 sm:w-16 flex-shrink-0">
-                              <span className="text-[11px] sm:text-xs font-bold font-mono text-white block truncate">{Math.round(item.price * item.quantity)} RSD</span>
-                              <span className="text-[8px] font-mono text-slate-500 block truncate">{Math.round(item.price)}/kom</span>
+                            <div className="flex items-center gap-1.5">
+                              {/* Pencil to edit */}
+                              <button 
+                                onClick={() => {
+                                  setEditingItem({
+                                    id: item.id,
+                                    name: item.name,
+                                    price: item.price,
+                                    category: item.category || "Ostale namirnice",
+                                    emoji: emoji,
+                                    store: item.store,
+                                    source: "cart"
+                                  });
+                                }}
+                                className="text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/20 p-1 rounded-lg transition flex-shrink-0 cursor-pointer"
+                                title="Uredi stavku"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </button>
+
+                              {/* Trash to delete */}
+                              <button 
+                                onClick={() => deleteCartItem(item.id)} 
+                                className="text-rose-500 hover:text-rose-400 transition p-1 flex-shrink-0 cursor-pointer"
+                                title="Obriši stavku"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
                             </div>
-
-                            {/* Pencil to edit */}
-                            <button 
-                              onClick={() => {
-                                setEditingItem({
-                                  id: item.id,
-                                  name: item.name,
-                                  price: item.price,
-                                  category: item.category || "Ostale namirnice",
-                                  emoji: emoji,
-                                  store: item.store,
-                                  source: "cart"
-                                });
-                              }}
-                              className="text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/20 p-1 rounded-lg transition flex-shrink-0"
-                              title="Uredi stavku"
-                            >
-                              <Pencil className="w-3.5 h-3.5" />
-                            </button>
-
-                            {/* Trash to delete */}
-                            <button 
-                              onClick={() => deleteCartItem(item.id)} 
-                              className="text-rose-500 hover:text-rose-400 transition p-1 flex-shrink-0"
-                              title="Obriši stavku"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
                           </div>
                         </div>
                       );
