@@ -1,0 +1,11 @@
+{
+  "name": "GroceryAI",
+  "description": "Premium 3D AI grocery assistant with futuristic Jarvis UI, real-time speech, price comparison, scanning, and offline autonomy.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
